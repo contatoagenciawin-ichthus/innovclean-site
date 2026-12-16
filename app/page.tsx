@@ -1,253 +1,73 @@
-import Image from "next/image";
 import Link from "next/link";
+import HeroVideo from "./components/HeroVideo";
+import { Photo, LineIcon, ServiceCard, FAQ, QuoteCTA } from "./components/Editorial";
+import { services, strengths, SITE_URL, EMAIL, PHONE } from "./lib/content";
+import type { Metadata } from "next";
 
-const services = [
-  ["01", "Daily office cleaning", "Flexible office-cleaning routines built around your workplace, team and schedule."],
-  ["02", "Housekeeping service", "Professional workplace support that keeps shared spaces ready, orderly and welcoming."],
-  ["03", "Cleaning & hygiene supplies", "Reliable management of cleaning and hygiene essentials, including environmentally considered options."],
-  ["04", "Specialist electronics cleaning", "Careful cleaning for environments with a high volume of sensitive electronic equipment."],
-];
-
-const strengths = [
-  ["Quality", "Consistent standards and close attention to detail."],
-  ["Reliability", "A service planned around your schedule and workplace."],
-  ["Sustainability", "Responsible products and methods wherever suitable."],
-  ["Personal service", "Clear communication from a family-owned business."],
-];
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    "@id": SITE_URL + "/#business",
     name: "InnovClean Services Ltd",
-    url: "https://innovclean.co.uk",
-    telephone: "+44 7759 055926",
-    email: "sales@innovclean.co.uk",
-    areaServed: ["London", "United Kingdom"],
-    description:
-      "Commercial cleaning services focused on quality, reliability, sustainability and customer care.",
+    url: SITE_URL,
+    telephone: PHONE,
+    email: EMAIL,
+    image: SITE_URL + "/media/hero-poster.webp",
+    logo: SITE_URL + "/brand/logo-para-fundo-claro.png",
+    areaServed: { "@type":"City", name:"London" },
+    description: "Family-owned commercial cleaning company serving London and surrounding areas.",
+    hasOfferCatalog: { "@type":"OfferCatalog", name:"Commercial cleaning services", itemListElement:services.map(s=>({"@type":"Offer",itemOffered:{"@type":"Service",name:s.title,description:s.short,url:SITE_URL+"/services#"+s.id}})) }
   };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
-
-      <section className="hero-v2">
-        <div className="shell hero-v2-grid">
-          <div className="hero-v2-copy" data-reveal>
-            <p className="eyebrow">COMMERCIAL CLEANING · LONDON</p>
-            <h1>
-              Commercial cleaning,
-              <em> shaped around your space.</em>
-            </h1>
-            <p className="hero-v2-lead">
-              Professional cleaning for workplaces that value quality, reliability and environmental responsibility.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-dark" href="https://wa.me/447759055926" target="_blank" rel="noreferrer">
-                Request a free quote
-              </a>
-              <Link className="text-link" href="/services">Explore services ↗</Link>
-            </div>
-          </div>
-
-          <div className="hero-media" data-reveal>
-            <Image
-              src="/brand/london-aerial.jpg"
-              alt="London commercial district skyline"
-              fill
-              priority
-              sizes="(max-width: 980px) 100vw, 43vw"
-              className="hero-city-image"
-              quality={92}
-            />
-            <div className="hero-media-grid" aria-hidden="true" />
-            <Image
-              src="/brand/mark-construction-light.png"
-              alt=""
-              width={1920}
-              height={1080}
-              className="hero-construction"
-              aria-hidden="true"
-            />
-            <div className="hero-media-card">
-              <span>01 / LONDON</span>
-              <p>Precision, order and attention to detail — built into every service.</p>
-            </div>
-          </div>
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
+    <section className="hero">
+      <HeroVideo/>
+      <div className="hero-shade"/>
+      <div className="shell hero-content">
+        <p className="eyebrow eyebrow-on-dark">Commercial cleaning · London</p>
+        <h1>Exceptional cleaning for exceptional workplaces.</h1>
+        <p className="hero-lead">Professional commercial cleaning across London, tailored to your business, your people and the way you work.</p>
+        <div className="hero-actions">
+          <Link className="button button-lime" href="/contact">Request a free quote <LineIcon name="arrow"/></Link>
+          <Link className="button button-outline" href="/services">Explore our services</Link>
         </div>
-      </section>
-
-      <section className="brand-band" data-reveal>
-        <div className="shell brand-band-grid">
-          <p>QUALITY</p>
-          <p>RELIABILITY</p>
-          <p>SUSTAINABILITY</p>
-          <p>PERSONAL SERVICE</p>
-        </div>
-      </section>
-
-      <section className="section intro-section">
-        <div className="shell editorial-grid" data-reveal>
-          <div>
-            <p className="eyebrow">ABOUT INNOVCLEAN</p>
-            <h2>Built for modern workplaces. Delivered with a personal touch.</h2>
-          </div>
-          <div className="editorial-copy">
-            <p className="editorial-lead">
-              InnovClean Services is a family-owned commercial cleaning company serving London and surrounding areas.
-            </p>
-            <p>
-              Our approach combines dependable service, environmental responsibility and close attention to the practical needs of each client. Every plan is shaped around the property, frequency and standards required.
-            </p>
-            <Link className="text-link" href="/about">Discover our approach ↗</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section services-editorial">
-        <div className="shell">
-          <div className="section-heading split-heading" data-reveal>
-            <div>
-              <p className="eyebrow eyebrow-on-dark">SERVICES</p>
-              <h2>Care for the spaces that keep business moving.</h2>
-            </div>
-            <p>
-              From daily office routines to specialist support, our services can be combined into one practical cleaning plan.
-            </p>
-          </div>
-
-          <div className="service-list">
-            {services.map(([number, title, text]) => (
-              <article className="service-row" key={number} data-reveal>
-                <span className="service-number">{number}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <span className="service-arrow" aria-hidden="true">↗</span>
-              </article>
-            ))}
-          </div>
-
-          <div className="services-foot" data-reveal>
-            <span>Window cleaning</span>
-            <span>Deep cleaning</span>
-            <span>Carpet cleaning</span>
-            <span>Sanitisation</span>
-            <Link href="/services">View all services ↗</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section architecture-section">
-        <div className="shell architecture-grid">
-          <div className="architecture-art" data-reveal>
-            <Image
-              src="/brand/london-skyline.jpg"
-              alt="Contemporary London office skyline"
-              fill
-              sizes="(max-width: 980px) 100vw, 50vw"
-              className="architecture-photo"
-              quality={90}
-            />
-            <div className="architecture-wash" aria-hidden="true" />
-            <Image
-              src="/brand/mark-construction-light.png"
-              alt=""
-              width={1920}
-              height={1080}
-              className="construction-overlay"
-              aria-hidden="true"
-            />
-            <div className="arch-caption">LONDON · ORDER · DETAIL · CLARITY</div>
-          </div>
-
-          <div className="architecture-copy" data-reveal>
-            <p className="eyebrow">WHY INNOVCLEAN</p>
-            <h2>Professional standards, without losing the human side of service.</h2>
-            <p className="section-lead">
-              The InnovClean identity draws on the precision, structure and contemporary urban character of London. The same principles guide how we work: organised, considered and attentive to detail.
-            </p>
-
-            <div className="strength-list">
-              {strengths.map(([title, text]) => (
-                <div className="strength-item" key={title}>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="sustainability-band">
-        <Image
-          src="/brand/sustainability-forest.jpg"
-          alt="Green forest representing InnovClean's environmental responsibility"
-          fill
-          sizes="100vw"
-          className="sustainability-image"
-          quality={90}
-        />
-        <div className="sustainability-shade" aria-hidden="true" />
-        <div className="shell sustainability-content" data-reveal>
-          <p className="eyebrow eyebrow-on-dark">RESPONSIBILITY</p>
-          <h2>Cleaner spaces, with less unnecessary impact.</h2>
-          <p>
-            We prioritise environmentally considered products and methods where they are appropriate, while keeping service quality and the needs of each workplace at the centre.
-          </p>
-        </div>
-      </section>
-
-      <section className="section process-section">
-        <div className="shell">
-          <div className="section-heading section-heading-center" data-reveal>
-            <p className="eyebrow">HOW IT STARTS</p>
-            <h2>A clear plan from the first conversation.</h2>
-          </div>
-
-          <div className="process-grid" data-reveal>
-            <div>
-              <span>01</span>
-              <h3>Understand the space</h3>
-              <p>We start with your location, type of workplace, schedule and priorities.</p>
-            </div>
-            <div>
-              <span>02</span>
-              <h3>Shape the service</h3>
-              <p>We define the right combination of services and cleaning frequency.</p>
-            </div>
-            <div>
-              <span>03</span>
-              <h3>Keep standards aligned</h3>
-              <p>Clear communication helps the service adapt as your needs change.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="cta-section">
-        <div className="shell">
-          <div className="cta-card" data-reveal>
-            <div>
-              <p className="eyebrow eyebrow-on-dark">GET IN TOUCH</p>
-              <h2>A cleaner workplace starts with the right plan.</h2>
-              <p>Tell us about your space and what you need. We&apos;ll take it from there.</p>
-            </div>
-            <div className="cta-actions">
-              <a className="button button-lime" href="https://wa.me/447759055926" target="_blank" rel="noreferrer">
-                Request a quote
-              </a>
-              <a className="text-link text-link-light" href="mailto:sales@innovclean.co.uk">
-                sales@innovclean.co.uk ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+      </div>
+    </section>
+    <section className="benefit-band" aria-label="Our approach">
+      <div className="shell benefits-grid">{strengths.map(s=><div key={s.title}><LineIcon name={s.icon}/><span>{s.title}</span></div>)}</div>
+    </section>
+    <section className="section"><div className="shell editorial-grid intro-grid">
+      <Photo file="reception.webp" alt="Light-filled, orderly contemporary corporate reception" className="intro-photo"/>
+      <div className="editorial-copy">
+        <p className="eyebrow">About InnovClean</p>
+        <h2>A family business. A professional standard.</h2>
+        <p className="lead">InnovClean Services is a family-owned commercial cleaning company serving London and surrounding areas.</p>
+        <p>We combine a personal approach with dependable cleaning and attention to detail. Our plans reflect the environment, the people who use it and the standards your business expects.</p>
+        <Link className="text-link" href="/about">Meet InnovClean <LineIcon name="arrow"/></Link>
+      </div>
+    </div></section>
+    <section className="section dark-section services-home"><div className="shell">
+      <div className="section-heading heading-split"><div><p className="eyebrow eyebrow-on-dark">Our services</p><h2>Care for every part of your workplace.</h2></div><p>From regular office cleaning to specialist support, build a service around the needs of your premises.</p></div>
+      <div className="services-grid home-services-grid">{[services[0],services[1],services[2],services[5]].map(s=><ServiceCard key={s.id} service={s} compact/>)}</div>
+      <div className="services-more"><span>Window cleaning · Hygiene supplies · Deep cleaning · Sanitisation</span><Link className="button button-lime" href="/services">View all eight services <LineIcon name="arrow"/></Link></div>
+    </div></section>
+    <section className="section pale-section"><div className="shell editorial-grid">
+      <div className="editorial-copy"><p className="eyebrow">Why InnovClean</p><h2>Attention to detail. Care for the people using the space.</h2><p className="lead">A professional cleaning service should work around your business, not the other way round.</p><div className="strength-list">{strengths.map(s=><div key={s.title}><LineIcon name={s.icon}/><div><h3>{s.title}</h3><p>{s.text}</p></div></div>)}</div></div>
+      <Photo file="office-cleaning.webp" alt="Illustrative scene of cleaning in a stylish corporate meeting room" className="why-photo"/>
+    </div></section>
+    <section className="section responsibility"><div className="shell editorial-grid">
+      <Photo file="supplies.webp" alt="Illustrative reusable microfibre cloths and refillable cleaning supplies" className="responsibility-photo"/>
+      <div className="editorial-copy"><p className="eyebrow">Environmental responsibility</p><h2>Cleaner spaces, with a considered approach.</h2><p className="lead">Sustainability is part of the way we think about commercial cleaning.</p><p>We prioritise environmentally considered products and practical working methods where suitable, balancing the needs of your premises with service quality.</p><Link href="/about" className="text-link">Learn about our approach <LineIcon name="arrow"/></Link></div>
+    </div></section>
+    <section className="section process-section"><div className="shell">
+      <div className="section-heading centered"><p className="eyebrow">How it works</p><h2>A clear plan from the first conversation.</h2></div>
+      <div className="process-grid">{[["Understand your space","Tell us your location, workplace type and priorities."],["Shape the service","We discuss your cleaning requirements and preferred schedule."],["Keep standards aligned","Clear communication helps the service adapt as your needs change."]].map(([title,desc],i)=><article key={title}><span className="step-number">0{i+1}</span><h3>{title}</h3><p>{desc}</p></article>)}</div>
+    </div></section>
+    <section className="area-section"><div className="shell area-grid"><div><p className="eyebrow eyebrow-on-dark">Areas we serve</p><h2>London and surrounding areas.</h2><p>Share your postcode with us to confirm whether we can cover your workplace.</p><Link className="button button-lime" href="/contact">Check your area <LineIcon name="arrow"/></Link></div><div className="area-photo" role="img" aria-label="London commercial skyline"/></div></section>
+    <FAQ limit={4}/>
+    <QuoteCTA/>
+  </>;
 }

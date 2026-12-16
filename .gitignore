@@ -9,3 +9,7 @@ out
 *.log
 *.sql
 *.zip
+
+# Next TypeScript build artefacts
+next-env.d.ts
+*.tsbuildinfo

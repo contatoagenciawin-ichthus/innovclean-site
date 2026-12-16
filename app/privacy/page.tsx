@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy",
+  alternates: { canonical: "/privacy" },
   description: "Privacy information for the InnovClean Services website.",
 };
 
@@ -17,7 +18,7 @@ export default function PrivacyPage() {
 
         <h2>Information you choose to share</h2>
         <p>
-          If you contact us by email, telephone or WhatsApp, we may receive the contact details and information you choose to include in your enquiry. We use that information to respond to you and discuss the services you have asked about.
+          If you contact us through the enquiry form, by email, telephone or WhatsApp, we may receive the contact details and information you choose to include in your enquiry. We use that information to respond to you and discuss the services you have asked about.
         </p>
 
         <h2>Website operation</h2>
@@ -27,7 +28,7 @@ export default function PrivacyPage() {
 
         <h2>Third-party services</h2>
         <p>
-          Links to services such as WhatsApp or your email provider take you to third-party platforms. Their own privacy terms apply once you use those services.
+          Links to services such as WhatsApp or your email provider take you to third-party platforms. Their own privacy terms apply once you use those services. Where direct enquiry delivery is enabled, an email delivery provider processes the information you submit so it can reach InnovClean.
         </p>
 
         <h2>How long information is kept</h2>
