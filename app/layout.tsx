@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import MobileMenu from "./components/MobileMenu";
 import { SITE_URL, PHONE, EMAIL } from "./lib/content";
 import "./globals.css";
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export default function RootLayout({children}:Readonly<{children:React.ReactNode
   <a href="#main" className="skip-link">Skip to content</a>
   <header className="site-header"><div className="shell header-inner"><Link href="/" className="header-brand" aria-label="InnovClean home"><img src="/brand/logo-250x100-para-fundo-claro.png" alt="InnovClean Services Ltd" width="250" height="100"/></Link>
     <nav className="desktop-nav" aria-label="Primary navigation">{nav.map(n=><Link href={n.href} key={n.href}>{n.label}</Link>)}<Link className="header-cta" href="/contact">Request a quote</Link></nav>
-    <details className="mobile-nav"><summary aria-label="Open navigation">Menu ☰</summary><nav className="mobile-nav-panel" aria-label="Primary mobile navigation">{nav.map(n=><Link key={n.href} href={n.href}>{n.label}</Link>)}<Link href="/contact">Request a quote</Link></nav></details>
+    <MobileMenu nav={nav}/>
   </div></header>
   <main id="main">{children}</main>
   <footer className="site-footer"><div className="shell footer-grid">
