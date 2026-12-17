@@ -1,8 +1,6 @@
 import type { MetadataRoute } from "next";
-
-export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: { userAgent: "*", allow: "/" },
-    sitemap: "https://innovclean.co.uk/sitemap.xml",
-  };
+import { SITE_URL } from "./lib/content";
+export default function robots():MetadataRoute.Robots {
+  if(process.env.VERCEL_ENV==="preview") return {rules:{userAgent:"*",disallow:"/"}};
+  return {rules:{userAgent:"*",allow:"/"},sitemap:SITE_URL+"/sitemap.xml"};
 }
